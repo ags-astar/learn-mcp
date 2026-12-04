@@ -1,0 +1,15 @@
+# Local development secrets for step 05. Copy to .dev.vars (never commit
+# .dev.vars) and fill in real values. Production secrets are set with
+# `wrangler secret put` / the Cloudflare API, never in git.
+#
+# BETTER_AUTH_SECRET: a long random secret for signing sessions and tokens.
+# Generate one with: openssl rand -base64 48
+BETTER_AUTH_SECRET=
+# BETTER_AUTH_URL: only for local development (wrangler dev / tests). Leave
+# unset to use the live Worker URL (https://learn-mcp-step-05.ghalib-s-ali.workers.dev).
+# BETTER_AUTH_URL=http://localhost:8787
+# DATABASE_URL: the Neon pooled connection string for the step-05 branch
+# (the migration runner and local runs read it from here; the deployed
+# Worker gets it as a Wrangler secret instead). Never commit .dev.vars,
+# and never paste a real connection string into this example file.
+# DATABASE_URL=postgresql://<user>:<password>@<host>/<database>?sslmode=require
