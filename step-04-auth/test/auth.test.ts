@@ -221,7 +221,7 @@ describe("step-04 discovery endpoints", () => {
 		expect(res.status).toBe(200);
 		const body = (await res.json()) as {
 			issuer: string;
-			 authorization_endpoint: string;
+			authorization_endpoint: string;
 			token_endpoint: string;
 			registration_endpoint?: string;
 		};
