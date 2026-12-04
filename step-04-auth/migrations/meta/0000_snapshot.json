@@ -761,7 +761,7 @@
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
-        },,
+        },
         "post_logout_redirect_uris": {
           "name": "post_logout_redirect_uris",
           "type": "text",
