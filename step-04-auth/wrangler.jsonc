@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "compatibility_date": "2026-12-04",
+  // main points at the BUILT bundle, not src/index.ts. Plain wrangler
+  // bundling of src/index.ts produces a Worker that fails at startup
+  // ("ZodLazy is not a constructor" -- better-auth's dynamic import() calls
+  // make esbuild wrap zod in lazy __esm initializers; see
+  // scripts/build.mjs). `build.command` below runs the fixed build first,
+  // so `wrangler deploy`, `wrangler dev` and the Vitest plugin all use it.
+  // Never point main back at src/index.ts without also removing the need
+  // for scripts/build.mjs.
+  "main": "dist/index.js",
+  "build": { "command": "node scripts/build.mjs" },
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_id": "0dba9ef2-4438-49ca-9526-bb1156aa4f6f",
+      "database_name": "learn-mcp-step-04-auth",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    { "binding": "NOTES", "id": "43ef2ac669c844e98e6f55d508d17929" }
+  ],
+  "name": "learn-mcp-step-04"
+}
