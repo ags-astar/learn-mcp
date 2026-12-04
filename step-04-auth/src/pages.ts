@@ -163,7 +163,7 @@ async function load() {
   const { data, error } = await authClient.organization.list();
   if (error) { errorEl.textContent = error.message || "Could not load your companies."; return; }
   if (!data || data.length === 0) {
-    orgsEl.innerHTML = "<p class=\"muted\">You do not belong to a company yet — create one below.</p>";
+    orgsEl.innerHTML = "<p class=\\"muted\\">You do not belong to a company yet — create one below.</p>";
     return;
   }
   orgsEl.innerHTML = "";
