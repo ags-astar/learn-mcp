@@ -495,7 +495,7 @@ function createServer(env: Env, requestAuth: RequestAuth): McpServer {
 						text:
 							tag === undefined
 								? "Summarize my saved account notes. Use the list_notes tool to read them (newest first), and read any note in full with get_note or as a note:// resource when its summary needs the detail. Group the summary by customer, lead with the follow-ups and anything dated this week, and end with the open actions."
-							: `Summarize my saved account notes about "${tag}" — match it against the customer or the kind of each note. Use the list_notes tool to read them (newest first, filtered by customer or kind where it fits), and read any note in full with get_note or as a note:// resource when its summary needs the detail. Lead with the follow-ups and anything dated this week, and end with the open actions.`,
+								: `Summarize my saved account notes about "${tag}" — match it against the customer or the kind of each note. Use the list_notes tool to read them (newest first, filtered by customer or kind where it fits), and read any note in full with get_note or as a note:// resource when its summary needs the detail. Lead with the follow-ups and anything dated this week, and end with the open actions.`,
 					},
 				},
 			],
