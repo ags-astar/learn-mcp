@@ -1383,7 +1383,7 @@
         },
         "signing_key_id": {
           "name": "signing_key_id",
-          "type": "integer",
+          "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
