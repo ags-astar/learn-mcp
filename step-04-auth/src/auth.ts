@@ -95,6 +95,16 @@ export function createAuth(env: Env) {
 				loginPage: "/login",
 				consentPage: "/consent",
 				resource: MCP_RESOURCE,
+				// The access token must carry the company the user picked,
+				// as its `reference_id` claim: /mcp reads the company from
+				// the verified token and never from a tool argument. The
+				// OAuth provider does NOT put it there by itself — without
+				// this hook a real OAuth token has no reference_id and
+				// /mcp answers 403 ("No company was chosen...") to every
+				// real client. Same fix proven live in Step 05 (4 Dec 2026).
+				customAccessTokenClaims: async ({ referenceId }) => ({
+					...(referenceId ? { reference_id: referenceId } : {}),
+				}),
 				// After sign-in and before consent, the user picks which
 				// company they are connecting as. Consent is then stored
 				// per (user, client, company), and the access token carries
