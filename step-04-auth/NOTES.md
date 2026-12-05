@@ -19,6 +19,18 @@ Live /mcp URL: https://learn-mcp-step-04.ghalib-s-ali.workers.dev/mcp
 > `npm run build` then
 > `deploy-worker.py --script learn-mcp-step-04 --bundle dist/index.js --compat-date 2026-12-04 --kv NOTES:43ef2ac669c844e98e6f55d508d17929 --d1 AUTH_DB:0dba9ef2-4438-49ca-9526-bb1156aa4f6f`.
 > Steps 01–03 are unaffected (verified live, see "Regression" below).
+>
+> **Fix (2026-12-05, tagged `step-04-done-v2`):** real OAuth access
+> tokens carried no `reference_id` claim, so `/mcp` answered 403 to
+> every real Claude/ChatGPT sign-in — the original live checks only
+> proved the 401 paths, never an authenticated call. The same defect
+> was proven live and fixed in Step 05 (4 Dec). Fix: a
+> `customAccessTokenClaims` hook on `mcp()` in `src/auth.ts` stamps
+> `reference_id` from the company the user picked. Redeployed
+> (deployment `7c492032774f45cd89d3829a134ccfc1`) and verified with a
+> full live OAuth flow: the token carries `reference_id`, and
+> `tools/list`, `create_note` and `list_notes` all return data.
+> Tests 54/54 pass.
 
 # Step 04: Authorization with Better Auth and D1 — notes
 
